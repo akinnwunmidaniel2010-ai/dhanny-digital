@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB TRANING | DHANNY DIGITAL</title>
+    <link rel="stylesheet" href="css/traing.css">
+    <link rel="icon" href="icon/logo.png">
+</head>
+<body>
+    <header class="hero">
+    <a class="dan" href="index.html" target="_blank">Back to Home</a>
+    <h1>DHANNY <span>DIGITAL TRAINING</span></h1>
+    <p class="tagline">We teach students how to build a professional website.</p>
+    <p class="hero-text">We teach students both in school, and not. We teach Home service as well</p>
+    <div class="hero-buttons">
+    <a class="btn btn-green" href="https://wa.me/2348132391610?text=Hello%20Danny%20Digital,%20I%20want%20a%20website%20for%20my%20business" target="_blank">Chat Me On WhatsApp</a>
+    <a class="btn btn-white" href="tel:+2348132391610" target="_blank">Call: 08132391610</a>
+    <a class="btn btn-green" href="mailto:dhanydigital@gmail.com?subject=I want to enrol my student&body=Hello Dhanny Digital," target="_blank">Chat Me On Gmail</a>
+    <button class="button" onclick="document.getElementById('myForm').scrollIntoView({behavior: 'smooth'})">Enrol your Student</button>
+    </div>
+    </header>
+
+    <section class="section">
+        <h2>What We Offer Student</h2>
+        <p>We teach student how to Build a proffestional website with <strong>HTML, CSS and JAVASCRIPT.</strong></p>
+        <p>Student can be able to build an active website for business owner. Website Development is <br>a good skills for a students to know</p><br><br>
+        <h2>Language Usefulness</h2><br>
+        <p><strong>(1) Hyper Text Markup Language(HTML):</strong> This is a coding language that is used for the content of the website that you are building e.g the text in a website. </p><br><br>
+        <p><strong>(2) Cascading Style Sheets(CSS):</strong> This is a coding language that is used for the desing of the website, it works with how beautiful you want a web to look like. e.g giving a text a color.</p><br><br>
+        <p><strong>(3) JavaScript(JS):</strong> This is a coding language that is used for the activity of a website e.g if a button is clicked do this.</p><br><br>
+
+        <h2>Fill this following form to enrol your students</h2><br>
+        <form id="myForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="5ffa109f-b236-4bd4-9635-b7b48849518a">
+            <input type="hidden" name="subject" value="New Student Enrolment - Dhanny Digital">
+            <input type="hidden" name="from_name" value="Dhanny Digital Website">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <label class="lb1">Name</label>
+            <input class="in1" type="text" name="name" placeholder="Enter your full name" required title="name must include first and last name">
+            <label class="lb1">Phone Number</label>
+            <input class="in1" type="tel" name="phone" required placeholder="Enter your Phone Number" maxlength="11" pattern="[0-9]{11}" title="phone number must be 11 digit">
+            <label class="lb1">Gender</label>
+            <select class="in1" name="gender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Custom</option>
+            </select>
+            <label class="lb1">Address</label>
+            <input class="in1" type="text" name="address" placeholder="Enter your full address" required title="Enter a valid address">
+            <label class="lb1">Select Language - You can pick 1, 2 or all 3</label>
+            <div class="totalDv" id="optionDiv">
+                <div class="dv">
+                    <input type="checkbox" name="service" value="HTML">
+                    <p>HTML</p>
+                </div>
+                <div class="dv1">
+                    <input type="checkbox" name="service" value="CSS">
+                    <p>CSS</p>
+                </div>
+                <div class="dv1">
+                    <input type="checkbox" name="service" value="JAVASCRIPT">
+                    <p>JAVASCRIPT</p>
+                </div>
+            </div>
+            <button class="submit" id="submitBtn" type="submit">SUBMIT</button>
+        </form>
+    </section>
+    <footer class="footer">
+    <div class="footerdiv">
+        <p><b>DANNY DIGITAL</b> - Your Business, Online.</p>
+        <p>CEO: Daniel Sogo | Lagos, Ogun State</p>
+        <p><a href="https://wa.me/2348132391610" target="_blank">WhatsApp: 08132391610</a></p>
+        <p><a href="tel:+2348132391610" target="_blank">Call: 08132391610</a></p>
+        <p><a href="mailto:dhanydigital@gmail.com" target="_blank">Gmail: dhanydigital@gmail.com</a></p><br>
+        <a class="imlog" href="https://www.facebook.com/profile.php?id=122094463035571216" target="_blank">
+            <img class="imlog" src="icon/fb.jpg">
+        </a>
+    </div>
+    </footer>
+
+    <script>
+    const form = document.getElementById('myForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const picked = form.querySelectorAll('input[name="service"]:checked');
+        if (picked.length === 0) {
+            alert('Please pick at least 1 language - HTML, CSS or JAVASCRIPT');
+            return;
+        }
+
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+
+        const formData = new FormData(form);
+        const name = formData.get('name');
+        const phone = formData.get('phone');
+        const gender = formData.get('gender');
+        const address = formData.get('address');
+        const services = formData.getAll('service').join(', ');
+
+        const whatsappText = `Hello Dhanny Digital, I want to enrol my student.%0A%0AName: ${name}%0APhone: ${phone}%0AGender: ${gender}%0AAddress: ${address}%0ALanguages: ${services}`;
+        const whatsappLink = `https://wa.me/2348132391610?text=${whatsappText}`;
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert('Sent! We will get back to you as soon as possible.');
+                form.reset();
+            } else {
+                throw new Error('Webform failed');
+            }
+        } catch (error) {
+            alert('Webform no work, opening WhatsApp...');
+            window.open(whatsappLink, '_blank');
+        }
+
+        submitBtn.textContent = 'SUBMIT';
+        submitBtn.disabled = false;
+    });
+    </script>
+</body>
+</html>

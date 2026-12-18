@@ -41,7 +41,21 @@ body {
 .hero-buttons {
   margin-top: 20px;
 }
-
+.aa{
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+.st{
+  color: blue;
+  text-decoration: solid;
+  text-decoration-color: black;
+}
+.pp1{
+  font-size: large;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
 .btn {
   display: inline-block;
   padding: 14px 28px;
@@ -134,10 +148,28 @@ body {
   text-align: center;
   padding: 25px;
 }
+.footerdiv{
+  display: inline-block;
+}
+.footerdiv1{
+  display: inline-block;
+  margin-left: 800px;
+}
+.imlog{
+  margin-left: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
 
 .footer a {
   color: #00d26a;
   text-decoration: none;
+  font-weight: bold;
+}
+.footer a:hover {
+  color: #00d26a;
+  text-decoration: underline;
   font-weight: bold;
 }
 
@@ -147,5 +179,31 @@ body {
   }
   .hero h1 {
     font-size: 32px;
+  }
+  .footer {
+    background: #0a0a2e;
+    color: #fff;
+    text-align: center;
+    padding: 25px;
+  }
+  .footerdiv{
+    display: block;
+  }
+  .footerdiv1{
+    display: block;
+    margin-left: 800px;
+  }
+  .imlog{
+    display: inline-block;
+    margin-left: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .footer a {
+    color: #00d26a;
+    text-decoration: underline;
+    font-weight: bold;
   }
 }
